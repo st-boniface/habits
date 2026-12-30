@@ -2,6 +2,8 @@
 
 A local-first habit tracker focused on simple check-ins rather than engagement mechanics.
 
+![Habits in the browser](docs/preview.jpg)
+
 ## MVP contract
 
 - Add a named habit with a weekly target of 3, 5, or 7 days.
@@ -10,14 +12,14 @@ A local-first habit tracker focused on simple check-ins rather than engagement m
 - Remove habits and keep the full record on-device with AsyncStorage.
 - No streak scoring, social feed, account, reminders, or cloud sync in this slice.
 
-## Example-app boundary
+## Stored data
 
-This repository owns the concrete habit-tracking behavior and tests. Store-release scaffolding and fleet release machinery remain owned by `expo-template`.
+The AsyncStorage key predates this repository and stays, so that stored habits are not lost.
 
-The legacy AsyncStorage key is intentionally preserved so moving repository ownership does not strand an existing local record.
-
-## Local checks
+## Development
 
 ```sh
-bun run verify
+bun install
+bun run start   # Expo development server
+bun run verify  # tests, type check and web build
 ```
